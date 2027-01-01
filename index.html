@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Meri Maa 🥺</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #f8e9e8, #f7f0df);
+  font-family: Georgia, serif;
+  color: #382b2b;
+}
+
+.card {
+  width: 100%;
+  max-width: 450px;
+  min-height: 580px;
+  background: #fffaf7;
+  border: 1px solid #eadbd5;
+  border-radius: 25px;
+  box-shadow: 0 15px 45px #5d3d3d20;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.header {
+  color: #9a7771;
+  font: 12px Arial;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+}
+
+h1 {
+  font-size: 30px;
+  font-weight: normal;
+  color: #704c4a;
+}
+
+.message {
+  font-size: 21px;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.photo {
+  width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  border-radius: 15px;
+}
+
+.hidden {
+  display: none;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+button {
+  background: #8b625d;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 20px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.35;
+}
+
+#count {
+  color: #a18a83;
+  font: 12px Arial;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="header">Ekta chhoto sorry ♡</div>
+
+  <!-- PAGE 1 -->
+  <div class="page" id="page1">
+
+    <h1>Sorry, meri maa 🥺</h1>
+
+    <div class="message">Sorry meri maa aaj sorir ta thik hoye gachilo ar 1st Jan bari thakbo tai gachilam or bari. eber theke ar erokom hobe na pls.
+
+pls parle khoma kore dis 🥺</div>
+
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page hidden" id="page2">
+
+    <img
+      class="photo"
+      src="assets/photo.jpg"
+      alt="❤️"
+    >
+
+  </div>
+
+  <!-- NAVIGATION -->
+  <div class="controls">
+
+    <button id="prev" disabled>
+      ← Piche
+    </button>
+
+    <span id="count">1 / 2</span>
+
+    <button id="next">
+      Aage dekho 👉
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+
+const prev = document.getElementById("prev");
+const next = document.getElementById("next");
+const count = document.getElementById("count");
+
+let current = 1;
+
+function showPage(page) {
+
+  current = page;
+
+  page1.classList.toggle("hidden", page !== 1);
+  page2.classList.toggle("hidden", page !== 2);
+
+  prev.disabled = page === 1;
+  next.disabled = page === 2;
+
+  count.textContent = page + " / 2";
+
+}
+
+prev.onclick = () => showPage(1);
+next.onclick = () => showPage(2);
+
+</script>
+
+</body>
+</html>
